@@ -1,0 +1,108 @@
+---
+import {
+  FOOTER_LINKS,
+  FOOTER_WHATSAPP_MESSAGE,
+  SHOP_CONTACT,
+  SHOP_NAME,
+  SITE_PAGES,
+} from "@/config/shop";
+import { buildWhatsAppChatLink } from "@/features/cart/utils/buildWhatsAppLink";
+
+const whatsAppLink = buildWhatsAppChatLink(FOOTER_WHATSAPP_MESSAGE);
+const currentYear = new Date().getFullYear();
+const tileClasses = "bg-white/6 rounded-tile p-5";
+const linkClasses = "inline-block py-2 text-white/80 hover:text-white";
+---
+
+<footer class="bg-ink mt-6 rounded-t-[2rem] pt-8 pb-28 text-white md:pb-10">
+  <div class="mx-auto grid max-w-6xl grid-cols-2 px-4 gap-3 md:grid-cols-4 md:gap-4">
+    <div class={`${tileClasses} col-span-2 space-y-3`}>
+      <a href="/" class="font-display flex items-center gap-2.5 text-lg">
+        <span class="shape-flag bg-primary size-7" aria-hidden="true"></span>
+        {SHOP_NAME}
+      </a>
+      <p class="max-w-[34ch] text-white/70">
+        Custom PC builds, spare parts, accessories, repairs, and new and used
+        laptops.
+      </p>
+    </div>
+
+    <nav
+      aria-label="Footer"
+      class={`${tileClasses} col-span-2 space-y-2 md:col-span-1`}
+    >
+      <h2 class="font-semibold">Pages</h2>
+      <ul class="grid grid-cols-2 md:block">
+        {FOOTER_LINKS.map((link) => (
+          <li>
+            <a href={link.href} class={linkClasses}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class={`${tileClasses} col-span-2 space-y-2 md:col-span-1`}>
+      <h2 class="font-semibold">Talk to us</h2>
+      <ul>
+        <li>
+          <a href={SHOP_CONTACT.phoneLink} class={linkClasses}>
+            {SHOP_CONTACT.phoneDisplay}
+          </a>
+        </li>
+        <li>
+          <a
+            href={`mailto:${SHOP_CONTACT.email}`}
+            class={`${linkClasses} break-all`}
+          >
+            {SHOP_CONTACT.email}
+          </a>
+        </li>
+        <li>
+          <a
+            href={whatsAppLink}
+            target="_blank"
+            rel="noopener"
+            class={linkClasses}
+          >
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class={`${tileClasses} col-span-2 space-y-2`}>
+      <h2 class="font-semibold">Visit us</h2>
+      <address class="space-y-0.5 text-white/80 not-italic">
+        {SHOP_CONTACT.addressLines.map((line) => (
+          <p>{line}</p>
+        ))}
+      </address>
+      <dl class="space-y-0.5 pt-2 text-white/80">
+        {SHOP_CONTACT.openingHours.map((entry) => (
+          <div>
+            <dt class="inline">{entry.days}: </dt>
+            <dd class="inline">{entry.hours}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <a
+      href={SITE_PAGES.buildStation.href}
+      class="group bg-primary rounded-tile relative col-span-2 flex min-h-40 flex-col justify-end p-5 transition duration-200 hover:-translate-y-1 active:scale-[0.98]"
+    >
+      <span class="font-display block text-2xl leading-tight text-balance">
+        Ready for a new PC?
+      </span>
+      <span class="mt-1 block text-white/80">
+        See what we have built, then ask for yours.
+      </span>
+    </a>
+  </div>
+
+  <p class="mx-auto mt-8 max-w-6xl px-4 text-sm text-white/60">
+    © {currentYear} {SHOP_NAME}
+  </p>
+</footer>

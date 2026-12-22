@@ -1,0 +1,28 @@
+---
+import ImagePlaceholder from "../ui/ImagePlaceholder";
+
+const nagivationLinks: { link: string; caption: string; icon: any }[] = [
+  { icon: "", caption: "Home", link: "/home" },
+  { icon: "", caption: "Build", link: "/build-station" },
+  { icon: "", caption: "Contact Us", link: "/contact-us" },
+  { icon: "", caption: "About Us", link: "/about-us" },
+];
+---
+
+<nav class="fixed left-0 bottom-0 right-0 h-20 py-2 px-2 shadow-sm bg-amber-50">
+  <ul class="w-full h-full flex flex-row items-center justify-start gap-2">
+    {nagivationLinks.map((navLink, index) => {
+      return (
+        <li class="aspect-square h-full bg-white rounded-lg flex flex-col items-center justify-center gap-2">
+          <a
+            href={navLink.link}
+            class="text-center flex flex-col items-center justify-center"
+          >
+            <ImagePlaceholder text="ICO" placeholderClasses="" />
+            <p class="text-xs">{navLink.caption}</p>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

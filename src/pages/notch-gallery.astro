@@ -1,0 +1,12 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import NotchGallery from "@/features/gallery/NotchGallery";
+---
+
+<SiteLayout
+  pageTitle="Notched panel variants"
+  description="Developer reference for the notched panel shapes. Delete this page before launch."
+  currentPath="/notch-gallery"
+>
+  <NotchGallery client:only="react" />
+</SiteLayout>

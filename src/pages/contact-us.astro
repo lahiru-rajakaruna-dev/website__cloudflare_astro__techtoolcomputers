@@ -1,0 +1,13 @@
+---
+import { SHOP_NAME, SITE_PAGES } from "@/config/shop";
+import ContactPage from "@/features/contact/ContactPage";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  pageTitle={`Contact us | ${SHOP_NAME}`}
+  description="Call, message or visit the shop. Phone, WhatsApp, email, address, opening hours and map."
+  currentPath={SITE_PAGES.contactUs.href}
+>
+  <ContactPage client:load />
+</SiteLayout>

@@ -1,11 +1,17 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { SHOP_NAME, SITE_PAGES } from "@/config/shop";
+import HomePage from "@/features/home/HomePage";
+import SiteLayout from "@/layouts/SiteLayout.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<SiteLayout
+  pageTitle={`${SHOP_NAME}: PCs, laptops, parts and repairs`}
+  description="Custom PC builds, new and used laptops, spare parts, accessories and computer repairs."
+  currentPath={SITE_PAGES.home.href}
+>
+  <HomePage client:only="react">
+    <p slot="fallback" class="p-6">
+      Loading the shop…
+    </p>
+  </HomePage>
+</SiteLayout>

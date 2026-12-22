@@ -1,0 +1,33 @@
+/*
+ * Page load: the tiles of a bento grid rise in one after another.
+ * One orchestrated moment per page, and none for people who prefer less motion.
+ */
+@keyframes bento-tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bento-grid > * {
+    animation: bento-tile-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--tile-order, 0) * 55ms);
+  }
+
+  .bento-grid > :nth-child(2) { --tile-order: 1; }
+  .bento-grid > :nth-child(3) { --tile-order: 2; }
+  .bento-grid > :nth-child(4) { --tile-order: 3; }
+  .bento-grid > :nth-child(5) { --tile-order: 4; }
+  .bento-grid > :nth-child(6) { --tile-order: 5; }
+  .bento-grid > :nth-child(7) { --tile-order: 6; }
+  .bento-grid > :nth-child(8) { --tile-order: 7; }
+  .bento-grid > :nth-child(9) { --tile-order: 8; }
+  .bento-grid > :nth-child(10) { --tile-order: 9; }
+  .bento-grid > :nth-child(11) { --tile-order: 10; }
+  .bento-grid > :nth-child(12) { --tile-order: 11; }
+}

@@ -1,0 +1,14 @@
+---
+import { SHOP_NAME, SITE_PAGES } from "@/config/shop";
+import BuildStationPage from "@/features/builds/BuildStationPage";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  pageTitle={`Build Station: PCs we have built | ${SHOP_NAME}`}
+  description="See the custom PCs we have built, then ask for one like it or tell us what you want."
+  currentPath={SITE_PAGES.buildStation.href}
+>
+  <!-- client:load: the cards are in the page's HTML, then the spotlight and form come alive -->
+  <BuildStationPage client:load />
+</SiteLayout>

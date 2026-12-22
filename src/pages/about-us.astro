@@ -1,0 +1,14 @@
+---
+import { SHOP_NAME, SITE_PAGES } from "@/config/shop";
+import AboutPage from "@/features/about/AboutPage";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  pageTitle={`About us | ${SHOP_NAME}`}
+  description="Who we are, what we offer, our facilities, how we work and where to find the shop."
+  currentPath={SITE_PAGES.aboutUs.href}
+>
+  <!-- No client directive: this page is plain HTML and sends no JavaScript of its own -->
+  <AboutPage />
+</SiteLayout>

@@ -1,1 +1,68 @@
 @import "tailwindcss";
+@import "./shapes.css";
+@import "./grain.css";
+@import "./bento.css";
+@import "./spotlight.css";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* The shop's daisyUI theme. Change brand colours here. */
+@plugin "daisyui/theme" {
+  name: "techtool";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #eef0f4;
+  --color-base-300: #e2e5ec;
+  --color-base-content: #161a22;
+
+  --color-primary: #d5121b;
+  --color-primary-content: #ffffff;
+  --color-secondary: #586073;
+  --color-secondary-content: #ffffff;
+  --color-accent: #d5121b;
+  --color-accent-content: #ffffff;
+  --color-neutral: #161a22;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #1d5fbf;
+  --color-info-content: #ffffff;
+  --color-success: #146c43;
+  --color-success-content: #ffffff;
+  --color-warning: #f2b01e;
+  --color-warning-content: #161a22;
+  --color-error: #b3261e;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.875rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.28rem; /* makes default controls at least 44px tall */
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --color-primary-deep: #9d0a11;
+  --color-ink: #1e1b4b;
+  --color-blush: #fdeaea;
+
+  /* One corner radius for every tile, so the grid reads as one system */
+  --radius-tile: 1.25rem;
+
+  /* White tiles get a very soft shadow. Coloured tiles stay flat. */
+  --shadow-tile: 0 1px 2px rgb(32 42 68 / 0.05), 0 8px 24px rgb(32 42 68 / 0.07);
+  --shadow-lift: 0 2px 4px rgb(32 42 68 / 0.06), 0 16px 32px rgb(32 42 68 / 0.12);
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Archivo Black", "Inter Variable", sans-serif;
+
+  /* drop-shadow follows clip-path shapes; box-shadow does not */
+  --drop-shadow-soft: 0 6px 16px rgb(32 42 68 / 0.11);
+  --drop-shadow-primary: 0 14px 22px rgb(157 10 17 / 0.24);
+}

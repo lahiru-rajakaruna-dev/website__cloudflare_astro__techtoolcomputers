@@ -1,0 +1,87 @@
+/*
+ * Rounded polygons. The polygon() line is the sharp-cornered fallback
+ * for browsers that do not support shape().
+ */
+
+/* Call to action buttons */
+@utility shape-button {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: shape(
+        from 10px 0,
+        line to calc(calc(100% - 12px) - 10px) 0,
+        curve to calc(calc(100% - 12px) + 7.1px) 7.1px with calc(100% - 12px) 0,
+        line to calc(100% - 7.1px) calc(12px - 7.1px),
+        curve to 100% calc(12px + 10px) with 100% 12px,
+        line to 100% calc(100% - 10px),
+        curve to calc(100% - 10px) 100% with 100% 100%,
+        line to calc(12px + 10px) 100%,
+        curve to calc(12px - 7.1px) calc(100% - 7.1px) with 12px 100%,
+        line to 7.1px calc(calc(100% - 12px) + 7.1px),
+        curve to 0 calc(calc(100% - 12px) - 10px) with 0 calc(100% - 12px),
+        line to 0 10px,
+        curve to 10px 0 with 0 0,
+        close
+      );
+  }
+}
+
+/* Category chips */
+@utility shape-chip {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: shape(
+        from calc(14px + 10px) 0,
+        line to calc(100% - 10px) 0,
+        curve to 100% 10px with 100% 0,
+        line to 100% calc(calc(100% - 14px) - 10px),
+        curve to calc(100% - 7.1px) calc(calc(100% - 14px) + 7.1px) with 100% calc(100% - 14px),
+        line to calc(calc(100% - 14px) + 7.1px) calc(100% - 7.1px),
+        curve to calc(calc(100% - 14px) - 10px) 100% with calc(100% - 14px) 100%,
+        line to 10px 100%,
+        curve to 0 calc(100% - 10px) with 0 100%,
+        line to 0 calc(14px + 10px),
+        curve to 7.1px calc(14px - 7.1px) with 0 14px,
+        line to calc(14px - 7.1px) 7.1px,
+        curve to calc(14px + 10px) 0 with 14px 0,
+        close
+      );
+  }
+}
+
+/* Condition label and logo mark */
+@utility shape-flag {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: shape(
+        from 5px 0,
+        line to calc(calc(100% - 10px) - 5px) 0,
+        curve to calc(calc(100% - 10px) + 3.5px) 3.5px with calc(100% - 10px) 0,
+        line to calc(100% - 3.5px) calc(10px - 3.5px),
+        curve to 100% calc(10px + 5px) with 100% 10px,
+        line to 100% calc(100% - 5px),
+        curve to calc(100% - 5px) 100% with 100% 100%,
+        line to 5px 100%,
+        curve to 0 calc(100% - 5px) with 0 100%,
+        line to 0 5px,
+        curve to 5px 0 with 0 0,
+        close
+      );
+  }
+}
+
+/*
+ * Used by NotchedPanel. The panel sets both shapes as custom properties and this
+ * picks the rounded one wherever the browser supports shape(). Because the choice
+ * is made in CSS, it also works for pages rendered on the server.
+ */
+@utility notched-clip {
+  clip-path: var(--notch-square);
+
+  @supports (clip-path: shape(from 0 0, close)) {
+    clip-path: var(--notch-rounded);
+  }
+}
