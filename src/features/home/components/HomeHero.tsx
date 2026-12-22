@@ -34,7 +34,8 @@ const HERO_BITES: NotchOverrides = {
 const HERO_PANEL_CLASSES =
   "bg-ink text-white bg-[radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem]";
 
-const HERO_BUTTON_CLASSES = "btn btn-block h-full rounded-xl border-0 px-2 text-base";
+const HERO_BUTTON_CLASSES =
+  "btn btn-block h-full rounded-xl border-0 px-2 text-base";
 
 /* ----------------------------------------------------------------- the hero */
 
@@ -92,16 +93,26 @@ function HeroTile() {
 
 function ServiceTileLink({ tile }: { tile: ServiceTile }) {
   const isWhatsApp = tile.link.type === "whatsapp";
-  const href = tile.link.type === "page" ? tile.link.href : buildWhatsAppChatLink(tile.link.message);
+  const href =
+    tile.link.type === "page"
+      ? tile.link.href
+      : buildWhatsAppChatLink(tile.link.message);
 
   return (
-    <BentoTile tone={tile.tone} href={href} opensInNewTab={isWhatsApp} className="justify-between">
+    <BentoTile
+      tone={tile.tone}
+      href={href}
+      opensInNewTab={isWhatsApp}
+      className="justify-between"
+    >
       <TileArrow />
       <span className="grid size-11 place-items-center rounded-full bg-current/10">
         <Icon name={tile.iconName} className="size-6" />
       </span>
       <span>
-        <span className="font-display block text-lg leading-tight">{tile.title}</span>
+        <span className="font-display block text-lg leading-tight">
+          {tile.title}
+        </span>
         <span className="block text-sm opacity-70">{tile.caption}</span>
       </span>
     </BentoTile>
@@ -117,7 +128,10 @@ export default function HomeHero() {
 
   return (
     <BentoGrid>
-      <div ref={heroRef} className="drop-shadow-primary col-span-2 min-h-[22rem] md:col-span-3 md:row-span-2">
+      <div
+        ref={heroRef}
+        className="drop-shadow-primary col-span-2 min-h-[22rem] md:col-span-3 md:row-span-2"
+      >
         <HeroTile />
       </div>
 

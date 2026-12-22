@@ -32,7 +32,17 @@ type BentoTileProps = {
 
 /** One tile in a bento grid */
 export default function BentoTile(props: BentoTileProps) {
-  const { tone = "white", href, opensInNewTab = false, as: Element = "div", id, ariaLabel, className = "", hasPadding = true, children } = props;
+  const {
+    tone = "white",
+    href,
+    opensInNewTab = false,
+    as: Element = "div",
+    id,
+    ariaLabel,
+    className = "",
+    hasPadding = true,
+    children,
+  } = props;
 
   const classes = [
     "relative flex flex-col overflow-hidden rounded-tile",

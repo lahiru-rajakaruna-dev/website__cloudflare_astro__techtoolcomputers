@@ -4,7 +4,10 @@ import type { Build } from "@/types/build";
  * Tailwind only keeps class names it can find written out in full,
  * so every possible span is spelled out here.
  */
-const PHONE_SPAN_CLASSES: Record<number, string> = { 1: "col-span-1", 2: "col-span-2" };
+const PHONE_SPAN_CLASSES: Record<number, string> = {
+  1: "col-span-1",
+  2: "col-span-2",
+};
 const DESKTOP_SPAN_CLASSES: Record<number, string> = {
   1: "md:col-span-1",
   2: "md:col-span-2",
@@ -28,8 +31,10 @@ export function getClosingTileSpanClasses(builds: Build[]): string {
   const hasFeaturedBuild = builds.some((build) => build.isFeatured);
   const regularBuildCount = builds.filter((build) => !build.isFeatured).length;
 
-  const phoneCells = regularBuildCount + (hasFeaturedBuild ? FEATURED_PHONE_CELLS : 0);
-  const desktopCells = regularBuildCount + (hasFeaturedBuild ? FEATURED_DESKTOP_CELLS : 0);
+  const phoneCells =
+    regularBuildCount + (hasFeaturedBuild ? FEATURED_PHONE_CELLS : 0);
+  const desktopCells =
+    regularBuildCount + (hasFeaturedBuild ? FEATURED_DESKTOP_CELLS : 0);
 
   const phoneSpan = PHONE_COLUMNS - (phoneCells % PHONE_COLUMNS);
   const desktopSpan = DESKTOP_COLUMNS - (desktopCells % DESKTOP_COLUMNS);

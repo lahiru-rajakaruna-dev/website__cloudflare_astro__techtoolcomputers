@@ -2,10 +2,22 @@ import BentoGrid from "@/components/ui/bento/BentoGrid";
 import BentoTile, { TileArrow } from "@/components/ui/bento/BentoTile";
 import Icon from "@/components/ui/Icon";
 import MapTile from "@/components/ui/MapTile";
-import { ABOUT_INTRO, ABOUT_SERVICES, FACILITIES, HOW_WE_WORK, type Facility } from "@/config/about";
+import {
+  ABOUT_INTRO,
+  ABOUT_SERVICES,
+  FACILITIES,
+  HOW_WE_WORK,
+  type Facility,
+} from "@/config/about";
 import { SHOP_CONTACT, SHOP_MAP, SITE_PAGES } from "@/config/shop";
 
-function FacilityTile({ facility, className }: { facility: Facility; className: string }) {
+function FacilityTile({
+  facility,
+  className,
+}: {
+  facility: Facility;
+  className: string;
+}) {
   return (
     <BentoTile as="article" hasPadding={false} className={className}>
       <div className="from-base-300 to-base-200 relative grid aspect-4/3 place-items-center bg-linear-to-br">
@@ -18,7 +30,10 @@ function FacilityTile({ facility, className }: { facility: Facility; className: 
             className="absolute inset-0 size-full object-cover"
           />
         ) : (
-          <Icon name={facility.iconName} className="text-base-content/40 size-14" />
+          <Icon
+            name={facility.iconName}
+            className="text-base-content/40 size-14"
+          />
         )}
       </div>
       <div className="space-y-1 p-4">
@@ -31,12 +46,17 @@ function FacilityTile({ facility, className }: { facility: Facility; className: 
 
 /** About Us: who we are, what we offer, our facilities, how we work, and where to find us */
 export default function AboutPage() {
-  const directionsHref = SHOP_MAP.directionsUrl || `${SITE_PAGES.aboutUs.href}#map`;
+  const directionsHref =
+    SHOP_MAP.directionsUrl || `${SITE_PAGES.aboutUs.href}#map`;
 
   return (
     <main className="mx-auto max-w-6xl space-y-12 px-4 pt-4 pb-10">
       <BentoGrid>
-        <BentoTile tone="ink" as="section" className="col-span-2 justify-end md:col-span-4 md:row-span-2">
+        <BentoTile
+          tone="ink"
+          as="section"
+          className="col-span-2 justify-end md:col-span-4 md:row-span-2"
+        >
           <h1 className="font-display max-w-[18ch] text-4xl leading-[1.05] text-balance md:text-5xl">
             {ABOUT_INTRO.headline}
           </h1>
@@ -71,7 +91,11 @@ export default function AboutPage() {
             <FacilityTile
               key={facility.title}
               facility={facility}
-              className={position === 0 ? "col-span-2 md:col-span-2" : "col-span-1 md:col-span-2"}
+              className={
+                position === 0
+                  ? "col-span-2 md:col-span-2"
+                  : "col-span-1 md:col-span-2"
+              }
             />
           ))}
         </BentoGrid>
@@ -89,8 +113,12 @@ export default function AboutPage() {
                   <span className="bg-primary grid size-8 place-items-center rounded-full text-sm font-semibold text-white">
                     {position + 1}
                   </span>
-                  <h3 className="font-display text-lg leading-tight">{step.title}</h3>
-                  <p className="text-base-content/70 text-sm">{step.description}</p>
+                  <h3 className="font-display text-lg leading-tight">
+                    {step.title}
+                  </h3>
+                  <p className="text-base-content/70 text-sm">
+                    {step.description}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -105,7 +133,11 @@ export default function AboutPage() {
         <BentoGrid>
           <MapTile className="col-span-2 md:col-span-4 md:row-span-2" />
 
-          <BentoTile tone="ink" as="section" className="col-span-2 justify-between gap-4">
+          <BentoTile
+            tone="ink"
+            as="section"
+            className="col-span-2 justify-between gap-4"
+          >
             <div className="space-y-3">
               <h3 className="font-display text-xl">Visit the shop</h3>
               <address className="space-y-0.5 text-white/80 not-italic">
@@ -132,10 +164,18 @@ export default function AboutPage() {
             </a>
           </BentoTile>
 
-          <BentoTile tone="red" href={SITE_PAGES.contactUs.href} className="col-span-2 justify-end">
+          <BentoTile
+            tone="red"
+            href={SITE_PAGES.contactUs.href}
+            className="col-span-2 justify-end"
+          >
             <TileArrow />
-            <span className="font-display block text-xl leading-tight">Have a question?</span>
-            <span className="mt-1 block text-white/80">Call or message us.</span>
+            <span className="font-display block text-xl leading-tight">
+              Have a question?
+            </span>
+            <span className="mt-1 block text-white/80">
+              Call or message us.
+            </span>
           </BentoTile>
         </BentoGrid>
       </section>

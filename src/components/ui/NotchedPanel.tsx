@@ -47,7 +47,13 @@ export default function NotchedPanel(props: NotchedPanelProps) {
   } = props;
 
   const notches = applyOverrides(NOTCH_VARIANTS[variant].notches, overrides);
-  const panel = buildNotchedPanel({ notches, inset, radius, gap, reserveBiteSpace });
+  const panel = buildNotchedPanel({
+    notches,
+    inset,
+    radius,
+    gap,
+    reserveBiteSpace,
+  });
 
   // Both shapes are handed to CSS, which uses the rounded one wherever the browser supports it
   const panelStyle = {
@@ -60,8 +66,17 @@ export default function NotchedPanel(props: NotchedPanelProps) {
     <div className={`relative flex h-full flex-col ${className}`}>
       <div
         className={`notched-clip relative flex-1 ${panelClassName}`}
-        style={panelStyle}
+        style={{
+          ...panelStyle,
+        }}
       >
+        <div
+          className="z-[-1] absolute inset-0 w-full h-[300%]"
+          style={{
+            background:
+              "url(/home-hero.webp) bottom / cover no-repeat fixed, linear-gradient(135deg, hsla(250, 80%, 40%, .3), hsla(230, 60%, 60%, .1)) center / cover no-repeat",
+          }}
+        ></div>
         {children}
       </div>
 
