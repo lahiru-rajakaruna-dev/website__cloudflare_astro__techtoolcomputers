@@ -35,7 +35,7 @@ export default function ShopSection() {
 
   function handleAddToCart(productUid: string, pressedButton: HTMLButtonElement) {
     addProductToCart(productUid);
-    flyToCart(pressedButton);
+    void flyToCart(pressedButton);
     navigator.vibrate?.(15);
   }
 

@@ -7,12 +7,8 @@ type SheetDialogProps = {
   children: ReactNode;
 };
 
-export default function SheetDialog({
-  title,
-  isOpen,
-  onClose,
-  children,
-}: SheetDialogProps) {
+/** daisyUI modal: a bottom sheet on phones, a side panel on larger screens */
+export default function SheetDialog({ title, isOpen, onClose, children }: SheetDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -24,12 +20,7 @@ export default function SheetDialog({
   }, [isOpen]);
 
   return (
-    <dialog
-      ref={dialogRef}
-      onClose={onClose}
-      aria-label={title}
-      className="modal modal-bottom md:modal-end"
-    >
+    <dialog ref={dialogRef} onClose={onClose} aria-label={title} className="modal modal-bottom md:modal-end">
       <div className="modal-box space-y-5 md:h-dvh md:max-h-dvh md:w-96 md:rounded-none">
         <div className="flex items-center justify-between">
           <h2 className="font-display text-xl">{title}</h2>

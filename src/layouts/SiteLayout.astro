@@ -7,7 +7,9 @@ import SiteFooter from "@/components/layout/SiteFooter.astro";
 
 interface Props {
   pageTitle: string;
+  /** Shown under the title in search results */
   description: string;
+  /** Path of this page, for example "/about-us". Marks its link as current. */
   currentPath: string;
 }
 
@@ -18,15 +20,13 @@ const { pageTitle, description, currentPath } = Astro.props;
 <html lang="en" data-theme="techtool">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
   </head>
   <body class="bg-base-200 bg-grain min-h-dvh font-sans text-base-content antialiased">
+    <!-- Top bar, mobile tab bar and cart drawer. Rendered on the server, then made interactive. -->
     <SiteChrome client:load currentPath={currentPath} />
     <slot />
     <SiteFooter />

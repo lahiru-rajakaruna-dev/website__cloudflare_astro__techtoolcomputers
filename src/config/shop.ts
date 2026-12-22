@@ -3,16 +3,13 @@ export const SHOP_NAME = "TechTool Computers";
 /** Country code and number, digits only */
 export const WHATSAPP_NUMBER = "94700000000";
 
-export const HERO_WHATSAPP_MESSAGE =
-  "Hello, I'd like to ask about a PC or a repair.";
+export const HERO_WHATSAPP_MESSAGE = "Hello, I'd like to ask about a PC or a repair.";
 
-export const ASK_US_WHATSAPP_MESSAGE =
-  "Hello, I'm looking for something I could not find on your website.";
+export const ASK_US_WHATSAPP_MESSAGE = "Hello, I'm looking for something I could not find on your website.";
 
 export const CONTACT_WHATSAPP_MESSAGE = "Hello, I'd like to ask you something.";
 
-export const FOOTER_WHATSAPP_MESSAGE =
-  "Hello, I have a question about your shop.";
+export const FOOTER_WHATSAPP_MESSAGE = "Hello, I have a question about your shop.";
 
 export const PRISMIC_REPOSITORY_NAME = "your-repository-name";
 
@@ -32,24 +29,9 @@ type SitePage = {
 
 export const SITE_PAGES = {
   home: { href: "/", label: "Home", shortLabel: "Home", iconName: "home" },
-  buildStation: {
-    href: "/build-station",
-    label: "Build Station",
-    shortLabel: "Build",
-    iconName: "build",
-  },
-  contactUs: {
-    href: "/contact-us",
-    label: "Contact Us",
-    shortLabel: "Contact",
-    iconName: "contact",
-  },
-  aboutUs: {
-    href: "/about-us",
-    label: "About Us",
-    shortLabel: "About",
-    iconName: "about",
-  },
+  buildStation: { href: "/build-station", label: "Build Station", shortLabel: "Build", iconName: "build" },
+  contactUs: { href: "/contact-us", label: "Contact Us", shortLabel: "Contact", iconName: "contact" },
+  aboutUs: { href: "/about-us", label: "About Us", shortLabel: "About", iconName: "about" },
 } as const satisfies Record<string, SitePage>;
 
 /** Order of the links in the top bar and in the mobile tab bar */

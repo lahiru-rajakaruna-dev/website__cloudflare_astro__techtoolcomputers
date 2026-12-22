@@ -4,6 +4,7 @@ import { HEADER_LINKS, SHOP_NAME } from "@/config/shop";
 import logo from "@/assets/logo.png";
 
 type SiteHeaderProps = {
+  /** Path of the page being shown, used to mark its link as current */
   currentPath: string;
   cartItemCount: number;
   onOpenCart: () => void;
@@ -24,7 +25,8 @@ export default function SiteHeader({
           <img
             src={logo.src}
             alt="techtool computers anuradhapura logo"
-            className="w-[100px] h-auto"
+            width={100}
+            height={80}
           />
           {SHOP_NAME}
         </a>

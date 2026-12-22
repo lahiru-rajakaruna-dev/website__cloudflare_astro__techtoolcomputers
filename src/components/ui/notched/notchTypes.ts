@@ -24,9 +24,7 @@ export type Notch = {
 };
 
 /** Changes to a variant's notches for one use, for example a narrower bite on small cards */
-export type NotchOverrides = Partial<
-  Record<NotchName, Partial<Pick<Notch, "from" | "to" | "depth">>>
->;
+export type NotchOverrides = Partial<Record<NotchName, Partial<Pick<Notch, "from" | "to" | "depth">>>>;
 
 /** All in rem */
 export type PanelMeasurements = {

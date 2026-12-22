@@ -4,16 +4,14 @@ import NotchedPanel from "./NotchedPanel";
 type ActionPanelProps = {
   label: string;
   value: ReactNode;
+  /** Sits in the smaller, left bite */
   secondaryAction: ReactNode;
+  /** Sits in the larger, right bite */
   primaryAction: ReactNode;
 };
 
-export default function ActionPanel({
-  label,
-  value,
-  secondaryAction,
-  primaryAction,
-}: ActionPanelProps) {
+/** A dark summary panel with two actions in its bites. Used at the bottom of the cart and the filters. */
+export default function ActionPanel({ label, value, secondaryAction, primaryAction }: ActionPanelProps) {
   return (
     <div className="drop-shadow-soft">
       <NotchedPanel

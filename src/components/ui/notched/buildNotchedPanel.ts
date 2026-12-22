@@ -1,18 +1,6 @@
 import type { CSSProperties } from "react";
-import {
-  approximatePixels,
-  distanceBetween,
-  length,
-  shift,
-  toCss,
-  type Length,
-} from "./lengths";
-import type {
-  Notch,
-  NotchOverrides,
-  PanelMeasurements,
-  SlotBox,
-} from "./notchTypes";
+import { approximatePixels, distanceBetween, length, shift, toCss, type Length } from "./lengths";
+import type { Notch, NotchOverrides, PanelMeasurements, SlotBox } from "./notchTypes";
 
 type Point = { x: Length; y: Length };
 
@@ -20,10 +8,7 @@ type Point = { x: Length; y: Length };
 const SAMPLE_WIDTH_PX = 600;
 const SAMPLE_HEIGHT_PX = 400;
 
-export function applyOverrides(
-  notches: Notch[],
-  overrides: NotchOverrides = {},
-): Notch[] {
+export function applyOverrides(notches: Notch[], overrides: NotchOverrides = {}): Notch[] {
   return notches.map((notch) => ({ ...notch, ...overrides[notch.name] }));
 }
 
@@ -34,19 +19,14 @@ export function applyOverrides(
  * Bites on the top edge cut downward, bites on the bottom edge cut upward.
  */
 function buildOutline(notches: Notch[], { inset }: PanelMeasurements): Point[] {
-  const xAt = (percent: number): Length =>
-    length(percent, inset * (1 - percent / 50));
+  const xAt = (percent: number): Length => length(percent, inset * (1 - percent / 50));
   const left = xAt(0);
   const right = xAt(100);
   const top = length(0, inset);
   const bottom = length(100, -inset);
 
-  const topBites = notches
-    .filter((notch) => notch.edge === "top")
-    .sort((a, b) => a.from - b.from);
-  const bottomBites = notches
-    .filter((notch) => notch.edge === "bottom")
-    .sort((a, b) => b.from - a.from);
+  const topBites = notches.filter((notch) => notch.edge === "top").sort((a, b) => a.from - b.from);
+  const bottomBites = notches.filter((notch) => notch.edge === "bottom").sort((a, b) => b.from - a.from);
 
   const corners: Point[] = [];
   const addCorner = (x: Length, y: Length) => corners.push({ x, y });
@@ -98,16 +78,9 @@ const pointToCss = (point: Point) => `${toCss(point.x)} ${toCss(point.y)}`;
 
 /** Direction of travel along an edge: [1, 0] is right, [0, 1] is down, and so on */
 function directionOf(from: Point, to: Point): [number, number] {
-  const dx =
-    approximatePixels(to.x, SAMPLE_WIDTH_PX) -
-    approximatePixels(from.x, SAMPLE_WIDTH_PX);
-  const dy =
-    approximatePixels(to.y, SAMPLE_HEIGHT_PX) -
-    approximatePixels(from.y, SAMPLE_HEIGHT_PX);
-  return [
-    Math.abs(dx) < 0.01 ? 0 : Math.sign(dx),
-    Math.abs(dy) < 0.01 ? 0 : Math.sign(dy),
-  ];
+  const dx = approximatePixels(to.x, SAMPLE_WIDTH_PX) - approximatePixels(from.x, SAMPLE_WIDTH_PX);
+  const dy = approximatePixels(to.y, SAMPLE_HEIGHT_PX) - approximatePixels(from.y, SAMPLE_HEIGHT_PX);
+  return [Math.abs(dx) < 0.01 ? 0 : Math.sign(dx), Math.abs(dy) < 0.01 ? 0 : Math.sign(dy)];
 }
 
 const moveBy = (point: Point, dx: number, dy: number): Point => ({
@@ -136,9 +109,7 @@ function buildRoundedShape(outline: Point[], radius: number): string {
 
   for (const corner of [...otherCorners, firstCorner]) {
     commands.push(`line to ${pointToCss(corner.arcStart)}`);
-    commands.push(
-      `arc to ${pointToCss(corner.arcEnd)} of ${radius}rem ${corner.turn}`,
-    );
+    commands.push(`arc to ${pointToCss(corner.arcEnd)} of ${radius}rem ${corner.turn}`);
   }
   commands.push("close");
 
@@ -153,16 +124,12 @@ function buildSquareShape(outline: Point[]): string {
 /* ------------------------------------------------------------------- slots */
 
 /** The box inside each bite, sized to leave `gap` between the content and the walls */
-function buildSlotBoxes(
-  notches: Notch[],
-  { inset, gap }: PanelMeasurements,
-): SlotBox[] {
+function buildSlotBoxes(notches: Notch[], { inset, gap }: PanelMeasurements): SlotBox[] {
   return notches.map((notch) => {
     const touchesLeftEnd = notch.from === 0;
     const touchesRightEnd = notch.to === 100;
 
-    const xAt = (percent: number) =>
-      length(percent, inset * (1 - percent / 50));
+    const xAt = (percent: number) => length(percent, inset * (1 - percent / 50));
     const slotLeft = shift(xAt(notch.from), touchesLeftEnd ? 0 : gap);
     const slotRight = shift(xAt(notch.to), touchesRightEnd ? 0 : -gap);
 
@@ -180,21 +147,11 @@ function buildSlotBoxes(
 /* ----------------------------------------------------------------- padding */
 
 /** Space the content should keep clear of, so text never runs under a bite */
-function buildContentPadding(
-  notches: Notch[],
-  { inset, gap }: PanelMeasurements,
-  reserveBiteSpace: boolean,
-) {
+function buildContentPadding(notches: Notch[], { inset, gap }: PanelMeasurements, reserveBiteSpace: boolean) {
   const deepest = (edge: Notch["edge"]) =>
-    Math.max(
-      0,
-      ...notches
-        .filter((notch) => notch.edge === edge)
-        .map((notch) => notch.depth),
-    );
+    Math.max(0, ...notches.filter((notch) => notch.edge === edge).map((notch) => notch.depth));
 
-  const reserve = (edge: Notch["edge"]) =>
-    reserveBiteSpace && deepest(edge) > 0 ? deepest(edge) + gap : 0;
+  const reserve = (edge: Notch["edge"]) => (reserveBiteSpace && deepest(edge) > 0 ? deepest(edge) + gap : 0);
 
   return {
     paddingTop: `${inset + reserve("top")}rem`,
@@ -206,16 +163,9 @@ function buildContentPadding(
 
 /* -------------------------------------------------------------- public API */
 
-type BuildOptions = PanelMeasurements & {
-  notches: Notch[];
-  reserveBiteSpace: boolean;
-};
+type BuildOptions = PanelMeasurements & { notches: Notch[]; reserveBiteSpace: boolean };
 
-export function buildNotchedPanel({
-  notches,
-  reserveBiteSpace,
-  ...measurements
-}: BuildOptions) {
+export function buildNotchedPanel({ notches, reserveBiteSpace, ...measurements }: BuildOptions) {
   const outline = buildOutline(notches, measurements);
 
   return {
@@ -223,10 +173,6 @@ export function buildNotchedPanel({
     roundedShape: buildRoundedShape(outline, measurements.radius),
     squareShape: buildSquareShape(outline),
     slotBoxes: buildSlotBoxes(notches, measurements),
-    contentPadding: buildContentPadding(
-      notches,
-      measurements,
-      reserveBiteSpace,
-    ),
+    contentPadding: buildContentPadding(notches, measurements, reserveBiteSpace),
   };
 }

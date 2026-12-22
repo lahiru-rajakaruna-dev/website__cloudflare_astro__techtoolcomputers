@@ -47,13 +47,7 @@ export default function NotchedPanel(props: NotchedPanelProps) {
   } = props;
 
   const notches = applyOverrides(NOTCH_VARIANTS[variant].notches, overrides);
-  const panel = buildNotchedPanel({
-    notches,
-    inset,
-    radius,
-    gap,
-    reserveBiteSpace,
-  });
+  const panel = buildNotchedPanel({ notches, inset, radius, gap, reserveBiteSpace });
 
   // Both shapes are handed to CSS, which uses the rounded one wherever the browser supports it
   const panelStyle = {

@@ -9,9 +9,8 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
   description="Custom PC builds, new and used laptops, spare parts, accessories and computer repairs."
   currentPath={SITE_PAGES.home.href}
 >
+  <!-- client:only because the shop reads its filters from the address bar -->
   <HomePage client:only="react">
-    <p slot="fallback" class="p-6">
-      Loading the shop…
-    </p>
+    <p slot="fallback" class="p-6">Loading the shop…</p>
   </HomePage>
 </SiteLayout>

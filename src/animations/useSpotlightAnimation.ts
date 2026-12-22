@@ -1,5 +1,8 @@
-import { useRef, type RefObject } from "react";
-import { MOTION_ALLOWED, gsap, useGSAP } from "./registerGsap";
+import { useEffect, useRef, type RefObject } from "react";
+import { loadGsap } from "./loadGsap";
+import { MOTION_ALLOWED } from "./motionPreference";
+import { useGsapEffect } from "./useGsapEffect";
+import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 
 /** Mark each piece of the spotlight that should rise in with this attribute */
 export const SPOTLIGHT_PIECE_ATTRIBUTE = "data-spotlight-piece";
@@ -11,18 +14,28 @@ export const SPOTLIGHT_PIECE_ATTRIBUTE = "data-spotlight-piece";
 export function useSpotlightAnimation(panelRef: RefObject<HTMLElement | null>, selectedSlug: string | null) {
   /** The build shown last time, or null while the spotlight was closed */
   const previousSlugRef = useRef<string | null>(null);
+  const wasAlreadyOpenRef = useRef(false);
 
-  useGSAP(
-    () => {
+  // Download GSAP while the visitor is still looking at the cards, so the first opening is smooth
+  useEffect(() => {
+    loadGsap().catch(() => undefined);
+  }, []);
+
+  // Declared before the animation below, so it runs first
+  useIsomorphicLayoutEffect(() => {
+    wasAlreadyOpenRef.current = previousSlugRef.current !== null;
+    previousSlugRef.current = selectedSlug;
+  }, [selectedSlug]);
+
+  useGsapEffect(
+    (gsap) => {
       const panel = panelRef.current;
-      const wasAlreadyOpen = previousSlugRef.current !== null;
-      previousSlugRef.current = selectedSlug;
       if (!panel || !selectedSlug) return;
 
       gsap.matchMedia().add(MOTION_ALLOWED, () => {
         const pieces = panel.querySelectorAll(`[${SPOTLIGHT_PIECE_ATTRIBUTE}]`);
 
-        if (wasAlreadyOpen) {
+        if (wasAlreadyOpenRef.current) {
           gsap.from(pieces, { y: 14, opacity: 0, stagger: 0.05, duration: 0.35, ease: "power2.out" });
           return;
         }
@@ -48,6 +61,6 @@ export function useSpotlightAnimation(panelRef: RefObject<HTMLElement | null>, s
         gsap.from(pieces, { y: 14, opacity: 0, stagger: 0.06, duration: 0.4, delay: 0.25, ease: "power2.out" });
       });
     },
-    { dependencies: [selectedSlug] },
+    [selectedSlug],
   );
 }

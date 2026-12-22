@@ -9,11 +9,7 @@ type MobileTabBarProps = {
   onOpenCart: () => void;
 };
 
-export default function MobileTabBar({
-  currentPath,
-  cartItemCount,
-  onOpenCart,
-}: MobileTabBarProps) {
+export default function MobileTabBar({ currentPath, cartItemCount, onOpenCart }: MobileTabBarProps) {
   return (
     <nav aria-label="Sections" className="dock z-20 md:hidden">
       {HEADER_LINKS.map((link) => {
@@ -32,18 +28,10 @@ export default function MobileTabBar({
         );
       })}
 
-      <button
-        type="button"
-        data-cart-target
-        onClick={onOpenCart}
-        aria-label={`Cart, ${cartItemCount} items`}
-      >
+      <button type="button" data-cart-target onClick={onOpenCart} aria-label={`Cart, ${cartItemCount} items`}>
         <Icon name="cart" />
         <span className="dock-label">Cart</span>
-        <CountBadge
-          count={cartItemCount}
-          className="absolute top-1 left-1/2 ml-1"
-        />
+        <CountBadge count={cartItemCount} className="absolute top-1 left-1/2 ml-1" />
       </button>
     </nav>
   );
