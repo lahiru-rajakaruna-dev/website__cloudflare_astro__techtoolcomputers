@@ -7,4 +7,4 @@
 - GSAP
 - Cloudflare Workers
 
-(Live Link)[https://website__techtool-computers.lahiru-rajakaruna-dev.workers.dev/]
+[Live Link] (https://website__techtool-computers.lahiru-rajakaruna-dev.workers.dev/)
