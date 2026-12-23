@@ -9,9 +9,11 @@ import type { Build } from "@/types/build";
  */
 export const BUILDS: Build[] = [
   {
+    imageUrl: "/build/custom-pc-build-1.webp",
     slug: "streamer-tower",
     title: "Streamer Tower",
-    summary: "A fast build for gaming and streaming at once, with tidy cables behind a glass side panel.",
+    summary:
+      "A fast build for gaming and streaming at once, with tidy cables behind a glass side panel.",
     useCase: "Gaming",
     accent: "red",
     isFeatured: true,
@@ -26,9 +28,11 @@ export const BUILDS: Build[] = [
     ],
   },
   {
+    imageUrl: "/build/custom-pc-build-2.webp",
     slug: "quiet-office",
     title: "Quiet Office Desktop",
-    summary: "Fast enough for a busy day of spreadsheets and video calls, and almost silent.",
+    summary:
+      "Fast enough for a busy day of spreadsheets and video calls, and almost silent.",
     useCase: "Office",
     accent: "blue",
     parts: [
@@ -39,6 +43,7 @@ export const BUILDS: Build[] = [
     ],
   },
   {
+    imageUrl: "/build/custom-pc-build-3.webp",
     slug: "editing-workstation",
     title: "Editing Workstation",
     summary: "Plenty of memory and fast storage for photo and video editing.",
@@ -53,9 +58,11 @@ export const BUILDS: Build[] = [
     ],
   },
   {
+    imageUrl: "/build/custom-pc-build-4.webp",
     slug: "budget-starter",
     title: "Budget Starter",
-    summary: "A first PC that keeps the price low and leaves room to upgrade later.",
+    summary:
+      "A first PC that keeps the price low and leaves room to upgrade later.",
     useCase: "Budget",
     accent: "green",
     parts: [
@@ -66,6 +73,7 @@ export const BUILDS: Build[] = [
     ],
   },
   {
+    imageUrl: "/build/custom-pc-build-5.webp",
     slug: "compact-mini-itx",
     title: "Compact Mini-ITX",
     summary: "Small enough for a shelf, strong enough for games.",
@@ -79,6 +87,7 @@ export const BUILDS: Build[] = [
     ],
   },
   {
+    imageUrl: "/build/custom-pc-build-6.webp",
     slug: "study-all-rounder",
     title: "Study All-rounder",
     summary: "Reliable for homework, browsing and the odd game at the weekend.",

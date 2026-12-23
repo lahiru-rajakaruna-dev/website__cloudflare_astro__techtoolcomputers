@@ -29,24 +29,40 @@ export type Facility = {
 export const FACILITIES: Facility[] = [
   {
     title: "Showroom",
-    description: "Look at laptops, parts and accessories in person before you buy.",
+    description:
+      "Look at laptops, parts and accessories in person before you buy.",
     iconName: "shop",
+    imageUrl: "/about/showroom.webp",
   },
   {
     title: "Workshop",
     description: "Where we build custom PCs and repair computers.",
     iconName: "repair",
+    imageUrl: "/about/build-station.webp",
   },
   {
     title: "Testing bench",
     description: "Where we test parts and machines.",
     iconName: "build",
+    imageUrl: "/about/testing-station.webp",
   },
 ];
 
 export const HOW_WE_WORK = [
-  { title: "Tell us what you need", description: "Message us on WhatsApp, call, or visit the shop." },
-  { title: "We send a quote", description: "You see the parts and the price before we start." },
-  { title: "We build or repair", description: "We build your PC or fix your computer in our workshop." },
-  { title: "You collect it", description: "Pick it up from the shop. Ask us about delivery." },
+  {
+    title: "Tell us what you need",
+    description: "Message us on WhatsApp, call, or visit the shop.",
+  },
+  {
+    title: "We send a quote",
+    description: "You see the parts and the price before we start.",
+  },
+  {
+    title: "We build or repair",
+    description: "We build your PC or fix your computer in our workshop.",
+  },
+  {
+    title: "You collect it",
+    description: "Pick it up from the shop. Ask us about delivery.",
+  },
 ];

@@ -10,7 +10,13 @@ type MapTileProps = {
 /** The shop on Google Maps. Set the address of the map in SHOP_MAP, in config/shop.ts. */
 export default function MapTile({ className = "" }: MapTileProps) {
   return (
-    <BentoTile id="map" as="section" ariaLabel="Map showing where the shop is" hasPadding={false} className={`min-h-72 scroll-mt-20 ${className}`}>
+    <BentoTile
+      id="map"
+      as="section"
+      ariaLabel="Map showing where the shop is"
+      hasPadding={false}
+      className={`min-h-72 scroll-mt-20 ${className}`}
+    >
       {SHOP_MAP.embedUrl ? (
         <iframe
           src={SHOP_MAP.embedUrl}
@@ -27,7 +33,8 @@ export default function MapTile({ className = "" }: MapTileProps) {
             <p className="font-display text-lg">Map coming soon</p>
             {import.meta.env.DEV && (
               <p className="text-base-content/70 max-w-[40ch] text-sm">
-                Developer note: paste the Google Maps embed address into SHOP_MAP.embedUrl in config/shop.ts.
+                Developer note: paste the Google Maps embed address into
+                SHOP_MAP.embedUrl in config/shop.ts.
               </p>
             )}
           </div>

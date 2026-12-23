@@ -8,10 +8,11 @@ type BuildCardProps = {
   onOpen: (slug: string) => void;
 };
 
-/** A small card for one build. Pressing anywhere on it opens the spotlight. */
 export default function BuildCard({ build, onOpen }: BuildCardProps) {
   const sizeClasses = build.isFeatured ? "col-span-2 md:row-span-2" : "";
-  const pictureClasses = build.isFeatured ? "aspect-4/3 md:aspect-auto md:flex-1" : "aspect-4/3";
+  const pictureClasses = build.isFeatured
+    ? "aspect-4/3 md:aspect-auto md:flex-1"
+    : "aspect-4/3";
 
   return (
     <li className={sizeClasses}>
@@ -41,11 +42,18 @@ export default function BuildCard({ build, onOpen }: BuildCardProps) {
             </button>
           </h3>
 
-          <p className="text-base-content/70 line-clamp-2 text-sm">{build.summary}</p>
+          <p className="text-base-content/70 line-clamp-2 text-sm">
+            {build.summary}
+          </p>
 
           <p className="flex items-center gap-1 pt-1 text-sm font-semibold">
-            {build.priceFrom ? `From ${formatPrice(build.priceFrom)}` : "View build"}
-            <Icon name="next" className="size-4 transition-transform group-hover:translate-x-1" />
+            {build.priceFrom
+              ? `From ${formatPrice(build.priceFrom)}`
+              : "View build"}
+            <Icon
+              name="next"
+              className="size-4 transition-transform group-hover:translate-x-1"
+            />
           </p>
         </div>
       </article>
